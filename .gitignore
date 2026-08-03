@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+backend/node_modules
+backend/.wwebjs_cache
+backend/sessions
+backend/uploads
+backend/data
+backend/.env
