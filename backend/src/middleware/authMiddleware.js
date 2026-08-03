@@ -109,13 +109,18 @@ async function hydrateProfile(req, res, next) {
             });
 
           // Log transaction
-          await supabase.from('credit_transactions').insert({
+          const { error: txError } = await supabase.from('credit_transactions').insert({
             profile_id: profile.id,
             amount: 50,
             type: 'admin_adjust',
             description: `Monthly 50 free credits reset for ${resetMonthStr}`,
-            reference_id: resetReference
+            reference_id: resetReference,
+            balance_after: 50
           });
+          
+          if (txError) {
+             console.error('🛑 [authMiddleware] Failed to log reset transaction:', txError.message);
+          }
 
           // Sync denormalized UI totals
           const { data: sumData } = await supabase
